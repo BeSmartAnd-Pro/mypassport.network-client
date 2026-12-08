@@ -1,0 +1,65 @@
+{
+  "name": "besmartand-pro/mypassport.network-client",
+  "description": "Framework-independent OAuth/OIDC and GraphQL client for mypassport.network",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.4",
+    "ext-openssl": "*",
+    "ext-json": "*",
+    "firebase/php-jwt": "^7.2",
+    "league/oauth2-client": "^2.9",
+    "guzzlehttp/guzzle": "^7.10",
+    "fig/http-message-util": "^1.1"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5",
+    "besmartand-pro/php-quality-config": "^1.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "BeSmartAndPro\\MyPassport\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "BeSmartAndPro\\MyPassport\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": false,
+    "sort-packages": true
+  },
+  "homepage": "https://github.com/BeSmartAnd-Pro/mypassport.network-client",
+  "support": {
+    "issues": "https://github.com/BeSmartAnd-Pro/mypassport.network-client/issues",
+    "source": "https://github.com/BeSmartAnd-Pro/mypassport.network-client"
+  },
+  "archive": {
+    "exclude": [
+      "/.github",
+      "/tools",
+      "/tests",
+      "/vendor",
+      "/composer.local.*",
+      "/composer.lock",
+      "/.phpunit.cache",
+      "/.phpcs_cache",
+      "/.phpstan-cache",
+      "/.release",
+      "/.gitignore",
+      "/phpstan.neon",
+      "/phpunit.xml.dist"
+    ]
+  },
+  "scripts": {
+    "phpcs": "phpcs --standard=vendor/besmartand-pro/php-quality-config/phpcs/phpcs.xml --runtime-set installed_paths vendor/slevomat/coding-standard -p src tests",
+    "phpstan": "phpstan analyse -c phpstan.neon src tests",
+    "test": "phpunit -c phpunit.xml.dist",
+    "check": [
+      "@phpcs",
+      "@phpstan",
+      "@test"
+    ]
+  }
+}
