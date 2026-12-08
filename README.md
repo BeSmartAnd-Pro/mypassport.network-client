@@ -1,6 +1,14 @@
 # mypassport PHP client
 
-`besmartand-pro/mypassport.network-client` — PHP 8.4+, bez zależności od Symfony ani Laravel. OAuth/PKCE obsługuje League OAuth2 Client, JWT Firebase PHP-JWT, a HTTP Guzzle.
+## Instalacja
+
+Wymaga PHP 8.4 lub nowszego.
+
+```sh
+composer require besmartand-pro/mypassport.network-client
+```
+
+## Logowanie
 
 ```php
 use BeSmartAndPro\MyPassport\ClientFactory;
