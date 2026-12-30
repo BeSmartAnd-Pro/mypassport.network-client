@@ -13,6 +13,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        guzzle: ['^7.10', '^8.0']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -23,7 +26,7 @@ jobs:
           extensions: mbstring, intl, openssl
           coverage: none
           tools: composer:v2
-      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer update --with "guzzlehttp/guzzle:${{ matrix.guzzle }}" --no-interaction --prefer-dist --no-progress
       - run: composer validate --strict
       - run: composer audit
       - run: composer check
